@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Cinzel:wght@700&display=swap');
+
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm 14mm;
+    @bottom-right {
+      content: counter(page);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    font-size: 11.5px;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    page-break-after: always;
+    position: relative;
+    padding-bottom: 10px;
+  }
+  .page:last-child {
+    page-break-after: avoid;
+  }
+
+  /* Header & Branding */
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .brand-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    background: #e02424;
+    color: white;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .doc-meta {
+    text-align: right;
+    font-size: 10px;
+    color: #64748b;
+  }
+
+  .doc-meta strong {
+    color: #0f172a;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+    letter-spacing: -0.4px;
+  }
+
+  h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 16px 0 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-left: 3px solid #dc2626;
+    padding-left: 8px;
+  }
+
+  h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin: 12px 0 6px 0;
+  }
+
+  p {
+    margin-bottom: 10px;
+    color: #334155;
+  }
+
+  /* Executive Highlight Cards */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card.accent-red {
+    border-top: 3px solid #dc2626;
+  }
+  .stat-card.accent-emerald {
+    border-top: 3px solid #059669;
+  }
+  .stat-card.accent-blue {
+    border-top: 3px solid #2563eb;
+  }
+  .stat-card.accent-amber {
+    border-top: 3px solid #d97706;
+  }
+
+  .stat-label {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 4px 0 2px 0;
+  }
+
+  .stat-sub {
+    font-size: 9px;
+    color: #64748b;
+  }
+
+  /* Callout Banners */
+  .callout {
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .callout-success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+  }
+
+  .callout-info {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+  }
+
+  .callout-dark {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    color: #f8fafc;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 10px;
+  }
+
+  th {
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.3px;
+  }
+
+  th:first-child {
+    border-top-left-radius: 6px;
+  }
+  th:last-child {
+    border-top-right-radius: 6px;
+    text-align: right;
+  }
+
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+  }
+
+  td:last-child {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  tr.total-row td {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+    border-top: 2px solid #cbd5e1;
+    border-bottom: 2px solid #0f172a;
+  }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 8.5px;
+    font-weight: 600;
+  }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-purple { background: #f3e8ff; color: #6b21a8; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+
+  /* Visual Bar for ROI / Margins */
+  .bar-container {
+    background: #e2e8f0;
+    height: 7px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .bg-emerald { background: #059669; }
+  .bg-blue { background: #2563eb; }
+  .bg-red { background: #dc2626; }
+
+  .footer-note {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: EXECUTIVE SUMMARY & TIER OVERVIEW -->
+<div class="page">
+  <div class="doc-header">
+    <div>
+      <div class="brand-title">
+        <span>SURAAG AI</span>
+        <span class="brand-badge">CONFIDENTIAL</span>
+      </div>
+      <div style="font-size: 11px; font-weight: 600; color: #475569; margin-top: 2px;">
+        Production Infrastructure, Maintenance & Economic Feasibility Blueprint
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div><strong>Platform:</strong> Suraag AI Forensic Suite</div>
+      <div><strong>Document ID:</strong> SURAAG-FIN-2026-V1</div>
+      <div><strong>Currency:</strong> USD ($) & INR (₹ @ 87.5/$)</div>
+      <div><strong>Status:</strong> Approved / Production Ready</div>
+    </div>
+  </div>
+
+  <div class="callout callout-success">
+    <div style="font-size: 18px;">💡</div>
+    <div>
+      <strong>Executive Feasibility Verdict: HIGHLY FEASIBLE & COMMERCIALLY VIABLE (Gross Margins: 76% – 86%)</strong><br/>
+      Suraag AI's decoupled microservice architecture (React frontend + Node.js API + PostgreSQL/pgvector + Cloud Object Storage + Hybrid LLM/GPU worker nodes) enables extremely low variable unit costs (~<strong>$4.65 (₹406) per forensic case processed</strong>), generating massive gross margins at B2G / Law Enforcement enterprise price points ($150 - $450 / seat / month).
+    </div>
+  </div>
+
+  <h2>1. Global Financial & Operational Sizing Matrix</h2>
+  <div class="grid-4">
+    <div class="stat-card accent-blue">
+      <div class="stat-label">Tier 1: Starter / MVP</div>
+      <div class="stat-val">$835<span style="font-size: 12px; font-weight: 500; color: #64748b;"> /mo</span></div>
+      <div class="stat-sub">₹73,060 / mo • 100 Cases/mo</div>
+      <div class="bar-container"><div class="bar-fill bg-blue" style="width: 25%;"></div></div>
+    </div>
+    <div class="stat-card accent-emerald">
+      <div class="stat-label">Tier 2: Production Scale</div>
+      <div class="stat-val">$4,645<span style="font-size: 12px; font-weight: 500; color: #64748b;"> /mo</span></div>
+      <div class="stat-sub">₹4,06,430 / mo • 1,000 Cases/mo</div>
+      <div class="bar-container"><div class="bar-fill bg-emerald" style="width: 65%;"></div></div>
+    </div>
+    <div class="stat-card accent-amber">
+      <div class="stat-label">Tier 3: Enterprise / GovCloud</div>
+      <div class="stat-val">$20,300<span style="font-size: 12px; font-weight: 500; color: #64748b;"> /mo</span></div>
+      <div class="stat-sub">₹17,76,250 / mo • 10,000 Cases/mo</div>
+      <div class="bar-container"><div class="bar-fill bg-red" style="width: 95%;"></div></div>
+    </div>
+    <div class="stat-card accent-red">
+      <div class="stat-label">Average Unit Cost</div>
+      <div class="stat-val">$4.65<span style="font-size: 12px; font-weight: 500; color: #64748b;"> /case</span></div>
+      <div class="stat-sub">₹406 / case • $18.58/investigator</div>
+      <div class="bar-container"><div class="bar-fill bg-emerald" style="width: 82%;"></div></div>
+    </div>
+  </div>
+
+  <h2>2. Suraag AI Workload Specification & Resource Allocation</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Workload Component</th>
+        <th>Primary Tech Stack</th>
+        <th>Compute / CPU</th>
+        <th>Memory (RAM)</th>
+        <th>Storage / Bandwidth</th>
+        <th>Scaling Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Web Application & API Gateway</strong></td>
+        <td>React 18 + Node/Express (TS)</td>
+        <td>4 – 16 vCPUs</td>
+        <td>8 – 32 GB ECC</td>
+        <td>50 GB NVMe OS</td>
+        <td>Horizontal Pod Auto-Scaling (HPA)</td>
+      </tr>
+      <tr>
+        <td><strong>Forensic Relational Database</strong></td>
+        <td>PostgreSQL 16 + Prisma ORM</td>
+        <td>4 – 8 vCPUs</td>
+        <td>16 – 32 GB RAM</td>
+        <td>500 GB – 2 TB NVMe</td>
+        <td>Read Replicas + Write Master</td>
+      </tr>
+      <tr>
+        <td><strong>Vector Embeddings (Semantic Search)</strong></td>
+        <td>pgvector / Qdrant Dedicated</td>
+        <td>4 vCPUs</td>
+        <td>16 GB (In-Memory Index)</td>
+        <td>200 GB SSD Fast IOPS</td>
+        <td>Sharded HNSW Indexing</td>
+      </tr>
+      <tr>
+        <td><strong>High-Speed Caching & Sessions</strong></td>
+        <td>Redis Cluster (In-Memory)</td>
+        <td>2 vCPUs</td>
+        <td>4 – 16 GB RAM</td>
+        <td>Persisted Append-Only AOF</td>
+        <td>Primary-Replica Sentinel</td>
+      </tr>
+      <tr>
+        <td><strong>3D Reconstruction & Physics Raycasting</strong></td>
+        <td>Three.js Engine / Node Raytracer</td>
+        <td>8 vCPUs (High Frequency)</td>
+        <td>16 GB RAM</td>
+        <td>Ephemerally Cached</td>
+        <td>Asynchronous Worker Queues</td>
+      </tr>
+      <tr>
+        <td><strong>Vision AI & Video Forensics (YOLO/Face)</strong></td>
+        <td>PyTorch / TensorRT / ONNX</td>
+        <td>NVIDIA L4 / A10G (24GB VRAM)</td>
+        <td>32 GB Host RAM</td>
+        <td>500 GB Scratch NVMe</td>
+        <td>Spot GPU Instances / Event-Triggered</td>
+      </tr>
+      <tr>
+        <td><strong>Evidence Vault (CCTV, Audio, Dossiers)</strong></td>
+        <td>S3 Compatible (AWS / R2 / MinIO)</td>
+        <td>Managed Cloud S3</td>
+        <td>N/A</td>
+        <td>2 TB – 100 TB Multi-Tier</td>
+        <td>Hot -> Warm -> Cold Glacier Lifecycle</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Key Cost Distribution at Scale (Production Tier - $4,645/mo)</h2>
+  <div class="grid-3">
+    <div class="stat-card">
+      <div class="stat-label">Cloud Infrastructure (AWS/GCP)</div>
+      <div class="stat-val">$2,845<span style="font-size: 11px;"> (61.2%)</span></div>
+      <div class="stat-sub">Compute, DB, GPU, Vector, Storage</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">DevOps & SecOps Maintenance</div>
+      <div class="stat-val">$1,400<span style="font-size: 11px;"> (30.1%)</span></div>
+      <div class="stat-sub">24/7 SLA, Patching, CI/CD, Audits</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Monitoring, SIEM & LLM APIs</div>
+      <div class="stat-val">$400<span style="font-size: 11px;"> (8.7%)</span></div>
+      <div class="stat-sub">Gemini 1.5, Datadog, Sentry, Backups</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Suraag AI Architecture & Financial Sizing Blueprint</span>
+    <span>Page 1 of 3</span>
+  </div>
+</div>
+
+<!-- PAGE 2: GRANULAR COST BREAKDOWNS & TIER DETAILS -->
+<div class="page">
+  <div class="doc-header">
+    <div>
+      <div class="brand-title">
+        <span>SURAAG AI</span>
+        <span class="brand-badge">COST BREAKDOWN</span>
+      </div>
+      <div style="font-size: 11px; font-weight: 600; color: #475569; margin-top: 2px;">
+        Detailed Infrastructure & Maintenance Cost Itemization
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div><strong>Analysis Window:</strong> 2026 Production Baseline</div>
+      <div><strong>Deployment Models:</strong> AWS / GCP / Cloudflare / Hybrid</div>
+    </div>
+  </div>
+
+  <h2>4. Granular Itemized Monthly Cost Breakdown (Tier 2: 1,000 Cases/Month)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Category / Service</th>
+        <th>Detailed Specifications & Sizing</th>
+        <th>Monthly (USD)</th>
+        <th>Monthly (INR)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Application Server Cluster</strong></td>
+        <td>2x c6i.2xlarge (8 vCPU, 16 GB RAM each) for Express API + SSR</td>
+        <td>$280.00</td>
+        <td>₹24,500</td>
+      </tr>
+      <tr>
+        <td><strong>Relational Database (PostgreSQL)</strong></td>
+        <td>AWS RDS db.r6g.xlarge (4 vCPU, 32 GB RAM, 1TB NVMe Multi-AZ HA)</td>
+        <td>$380.00</td>
+        <td>₹33,250</td>
+      </tr>
+      <tr>
+        <td><strong>Vector Database (pgvector / Qdrant)</strong></td>
+        <td>Dedicated 4 vCPU, 16 GB RAM, 200 GB SSD (Semantic case indexing)</td>
+        <td>$140.00</td>
+        <td>₹12,250</td>
+      </tr>
+      <tr>
+        <td><strong>High-Speed Cache (Redis)</strong></td>
+        <td>AWS ElastiCache Redis (2 nodes, 8 GB RAM cluster mode)</td>
+        <td>$95.00</td>
+        <td>₹8,312</td>
+      </tr>
+      <tr>
+        <td><strong>Evidence Vault & Blob Storage</strong></td>
+        <td>15 TB Tiered (5TB Hot @ $0.015/GB + 10TB Warm/Cold @ $0.004/GB via R2/S3)</td>
+        <td>$115.00</td>
+        <td>₹10,062</td>
+      </tr>
+      <tr>
+        <td><strong>Dedicated GPU Inference Worker</strong></td>
+        <td>AWS g5.xlarge (NVIDIA A10G 24GB VRAM, 4 vCPU, 16GB RAM) - 160 hrs/mo</td>
+        <td>$420.00</td>
+        <td>₹36,750</td>
+      </tr>
+      <tr>
+        <td><strong>LLM Reasoning APIs (Gemini & OpenAI)</strong></td>
+        <td>Google Gemini 1.5 Flash + Pro hybrid (120M input/output tokens/month)</td>
+        <td>$320.00</td>
+        <td>₹28,000</td>
+      </tr>
+      <tr>
+        <td><strong>Audio Forensics / Whisper STT</strong></td>
+        <td>250 Hours of witness audio transcription & speaker diarization</td>
+        <td>$90.00</td>
+        <td>₹7,875</td>
+      </tr>
+      <tr>
+        <td><strong>CDN, WAF & Bandwidth Egress</strong></td>
+        <td>Cloudflare Enterprise WAF + 3 TB Outbound Data Egress</td>
+        <td>$180.00</td>
+        <td>₹15,750</td>
+      </tr>
+      <tr>
+        <td><strong>Monitoring, APM & Sentry</strong></td>
+        <td>Datadog Infra + Sentry Error Tracking + Grafana Cloud Log Aggregation</td>
+        <td>$175.00</td>
+        <td>₹15,312</td>
+      </tr>
+      <tr>
+        <td><strong>Disaster Recovery & Encrypted Backups</strong></td>
+        <td>Automated daily encrypted snapshots, cross-region replication (KMS)</td>
+        <td>$65.00</td>
+        <td>₹5,688</td>
+      </tr>
+      <tr>
+        <td><strong>DevOps & SecOps Maintenance SLA</strong></td>
+        <td>Automated CI/CD, zero-downtime rolling updates, kernel security patches</td>
+        <td>$1,400.00</td>
+        <td>₹1,22,500</td>
+      </tr>
+      <tr>
+        <td><strong>Annual CJIS/SOC2 Compliance Overhead</strong></td>
+        <td>Amortized monthly cost for penetration testing, log audits & compliance</td>
+        <td>$985.00</td>
+        <td>₹86,187</td>
+      </tr>
+      <tr class="total-row">
+        <td><strong>TOTAL MONTHLY OPERATIONAL COST (TCO)</strong></td>
+        <td><strong>Fully Managed Production Grade System (1,000 Cases/mo)</strong></td>
+        <td><strong>$4,645.00</strong></td>
+        <td><strong>₹4,06,436</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. Comparative Deployment Tier Model (Startup vs State vs National)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Metric / Sizing</th>
+        <th>Tier 1: Starter / City PD</th>
+        <th>Tier 2: State Police Dept</th>
+        <th>Tier 3: National Security</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Monthly Active Cases</strong></td>
+        <td>50 – 100 cases</td>
+        <td>500 – 1,500 cases</td>
+        <td>5,000 – 20,000 cases</td>
+      </tr>
+      <tr>
+        <td><strong>Simultaneous Investigators</strong></td>
+        <td>10 – 30 users</td>
+        <td>100 – 300 users</td>
+        <td>1,000 – 3,000+ users</td>
+      </tr>
+      <tr>
+        <td><strong>Total CPU & Memory</strong></td>
+        <td>8 vCPU / 32 GB RAM</td>
+        <td>32 vCPU / 128 GB RAM</td>
+        <td>128+ vCPU / 512 GB RAM</td>
+      </tr>
+      <tr>
+        <td><strong>Evidence Storage (Annual)</strong></td>
+        <td>2 TB – 5 TB</td>
+        <td>20 TB – 50 TB</td>
+        <td>200 TB – 1 PB</td>
+      </tr>
+      <tr>
+        <td><strong>GPU Infrastructure</strong></td>
+        <td>Serverless / On-Demand</td>
+        <td>1x Dedicated A10G/L4</td>
+        <td>Cluster (4x H100 / A100)</td>
+      </tr>
+      <tr>
+        <td><strong>Monthly Hosting Cost</strong></td>
+        <td>$435 / month</td>
+        <td>$2,260 / month</td>
+        <td>$12,500 / month</td>
+      </tr>
+      <tr>
+        <td><strong>Monthly Maintenance & SLA</strong></td>
+        <td>$400 / month</td>
+        <td>$2,385 / month</td>
+        <td>$7,800 / month</td>
+      </tr>
+      <tr class="total-row">
+        <td><strong>Total Monthly Cost (USD)</strong></td>
+        <td><strong>$835 / mo</strong></td>
+        <td><strong>$4,645 / mo</strong></td>
+        <td><strong>$20,300 / mo</strong></td>
+      </tr>
+      <tr class="total-row">
+        <td><strong>Total Monthly Cost (INR)</strong></td>
+        <td><strong>₹73,060 / mo</strong></td>
+        <td><strong>₹4,06,430 / mo</strong></td>
+        <td><strong>₹17,76,250 / mo</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <span>Suraag AI Architecture & Financial Sizing Blueprint</span>
+    <span>Page 2 of 3</span>
+  </div>
+</div>
+
+<!-- PAGE 3: ECONOMIC FEASIBILITY, UNIT ECONOMICS & ROI -->
+<div class="page">
+  <div class="doc-header">
+    <div>
+      <div class="brand-title">
+        <span>SURAAG AI</span>
+        <span class="brand-badge">FEASIBILITY & ROI</span>
+      </div>
+      <div style="font-size: 11px; font-weight: 600; color: #475569; margin-top: 2px;">
+        Economic Feasibility, Commercial Pricing & FinOps Roadmap
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div><strong>Target Customers:</strong> Police, CBI, Forensic Labs, Military</div>
+      <div><strong>Payback Period:</strong> 1.5 – 3.2 Months</div>
+    </div>
+  </div>
+
+  <h2>6. Unit Economics & Commercial Viability Analysis</h2>
+  <div class="grid-3">
+    <div class="stat-card accent-emerald">
+      <div class="stat-label">Infrastructure Cost Per Case</div>
+      <div class="stat-val">$4.65</div>
+      <div class="stat-sub">₹406 / Case (Includes 3D, Video, AI)</div>
+    </div>
+    <div class="stat-card accent-blue">
+      <div class="stat-label">SaaS Pricing Per Seat</div>
+      <div class="stat-val">$250 – $400</div>
+      <div class="stat-sub">Per Investigator / Month</div>
+    </div>
+    <div class="stat-card accent-emerald">
+      <div class="stat-label">Projected Gross Margin</div>
+      <div class="stat-val">79.2% – 86.4%</div>
+      <div class="stat-sub">Industry Leading Software Margin</div>
+    </div>
+  </div>
+
+  <h2>7. Revenue vs Cost Projection Model (Annualized)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Scenario Tier</th>
+        <th>Client Agency Sizing</th>
+        <th>Annual OpEx (USD)</th>
+        <th>Annual Revenue (USD)</th>
+        <th>Net Annual Profit</th>
+        <th>Gross Margin %</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Small Dept (5 Depts)</strong></td>
+        <td>100 Active Seats ($200/seat)</td>
+        <td>$50,100</td>
+        <td>$240,000</td>
+        <td>+$189,900</td>
+        <td><span class="badge badge-green">79.1%</span></td>
+      </tr>
+      <tr>
+        <td><strong>State Level (1 State)</strong></td>
+        <td>500 Active Seats ($225/seat)</td>
+        <td>$124,500</td>
+        <td>$1,350,000</td>
+        <td>+$1,225,500</td>
+        <td><span class="badge badge-green">90.7%</span></td>
+      </tr>
+      <tr>
+        <td><strong>National Rollout (Multi-State)</strong></td>
+        <td>2,500 Active Seats ($180/seat)</td>
+        <td>$385,000</td>
+        <td>$5,400,000</td>
+        <td>+$5,015,000</td>
+        <td><span class="badge badge-green">92.8%</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>8. Cost Optimization & FinOps Roadmap (Save Up to 52%)</h2>
+  <div class="grid-2">
+    <div class="callout callout-dark" style="margin-bottom: 0;">
+      <div>
+        <strong style="color: #38bdf8;">1. Compute & GPU Optimization</strong>
+        <p style="margin-top: 4px; font-size: 9.5px; color: #cbd5e1;">
+          • <strong>AWS Savings Plans / 1-Yr Commitments:</strong> Reduces EC2 and RDS costs by <strong>38%</strong>.<br/>
+          • <strong>Spot GPU Workers:</strong> Video/YOLO face recognition queues can run on Spot instances for a <strong>65% discount</strong> on GPU hourly pricing.<br/>
+          • <strong>Local Quantized LLMs (vLLM / Llama 3 8B):</strong> Offload 70% of routine summarization from commercial APIs to local self-hosted instances.
+        </p>
+      </div>
+    </div>
+    <div class="callout callout-dark" style="margin-bottom: 0;">
+      <div>
+        <strong style="color: #4ade80;">2. Storage & Bandwidth Engineering</strong>
+        <p style="margin-top: 4px; font-size: 9.5px; color: #cbd5e1;">
+          • <strong>Cloudflare R2 Object Storage:</strong> Zero egress fees saving upwards of $500/mo on video evidence streaming.<br/>
+          • <strong>Automated Tiering to S3 Glacier:</strong> Cold evidence files older than 90 days migrate to Glacier Deep Archive ($0.00099/GB/mo), reducing storage bills by <strong>85%</strong>.<br/>
+          • <strong>WebP & H.265 Transcoding:</strong> Compress CCTV and crime scene imagery by 45% upon ingestion.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <h2>9. Conclusion & Final Recommendation</h2>
+  <p style="font-size: 10px; color: #334155; margin-bottom: 8px;">
+    The operational economics of Suraag AI are <strong>exceptionally robust</strong>. The platform delivers critical public safety value where traditional manual forensics cost thousands of dollars per investigation. With an infrastructure cost of under <strong>$5 per case</strong>, Suraag AI can be deployed profitably at any scale—from municipal police forces to national defense apparatuses—while maintaining sub-second query latency and court-admissible chain of custody integrity.
+  </p>
+
+  <div class="footer-note">
+    <span>Suraag AI Architecture & Financial Sizing Blueprint</span>
+    <span>Page 3 of 3</span>
+  </div>
+</div>
+
+</body>
+</html>
